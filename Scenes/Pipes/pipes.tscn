@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dq0f476q5hwcr"]
+
+[ext_resource type="Script" uid="uid://dyfthlbit836c" path="res://Scenes/Pipes/pipes.gd" id="1_8mivx"]
+[ext_resource type="PackedScene" uid="uid://c0vk5d14it0sm" path="res://Scenes/Laser/laser.tscn" id="1_tdr4r"]
+[ext_resource type="PackedScene" uid="uid://cy8wcahs5gle8" path="res://Scenes/Pipe/pipe.tscn" id="2_8mivx"]
+
+[node name="Pipes" type="Node2D" unique_id=808446066]
+script = ExtResource("1_8mivx")
+
+[node name="Laser" parent="." unique_id=1398367656 instance=ExtResource("1_tdr4r")]
+
+[node name="Upper" parent="." unique_id=965454707 instance=ExtResource("2_8mivx")]
+position = Vector2(0, -80)
+rotation = 3.1415927
+
+[node name="Bottom" parent="." unique_id=818842741 instance=ExtResource("2_8mivx")]
+position = Vector2(0, 80)
+
+[node name="ScreenNotifier" type="VisibleOnScreenNotifier2D" parent="." unique_id=1664578545]
+position = Vector2(98, 0)
+
+[connection signal="body_exited" from="Laser" to="." method="_on_laser_body_exited"]
+[connection signal="body_entered" from="Upper" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Bottom" to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="ScreenNotifier" to="." method="_on_screen_notifier_screen_exited"]

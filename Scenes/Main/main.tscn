@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://b2ostb8mb7kw7"]
+
+[ext_resource type="Texture2D" uid="uid://vq0f5xlew4r7" path="res://Assets/background/sky.png" id="1_1r6ip"]
+[ext_resource type="Script" uid="uid://c4k10elsak8p8" path="res://Scenes/Main/main.gd" id="1_2a143"]
+[ext_resource type="LabelSettings" uid="uid://cbyb48vgonitw" path="res://Resources/Orange96TitleLabel.tres" id="2_5yls4"]
+[ext_resource type="LabelSettings" uid="uid://c8g2fvh8krpal" path="res://Resources/Orange24Label.tres" id="3_p6jpk"]
+[ext_resource type="FontFile" uid="uid://bjcoc1xtrdtjk" path="res://Assets/fonts/LuckiestGuy-Regular.ttf" id="4_2a143"]
+[ext_resource type="AudioStream" uid="uid://l4ecch1fnveu" path="res://Assets/audio/bgm_menu.mp3" id="5_p6jpk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xlvfx"]
+font = ExtResource("4_2a143")
+font_size = 48
+font_color = Color(0.9137255, 0.7254902, 0.38039216, 1)
+outline_size = 10
+outline_color = Color(0.8235294, 0.627451, 0.30588236, 1)
+
+[sub_resource type="Animation" id="Animation_p6jpk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MC/Play:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2a143"]
+resource_name = "flash"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MC/Play:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.77254903), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xlvfx"]
+_data = {
+&"RESET": SubResource("Animation_p6jpk"),
+&"flash": SubResource("Animation_2a143")
+}
+
+[node name="Main" type="Control" unique_id=828022012]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2a143")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=537599054]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_1r6ip")
+expand_mode = 1
+
+[node name="MC" type="MarginContainer" parent="." unique_id=1640482124]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Title" type="Label" parent="MC" unique_id=1687483622]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "TAPP
+PLANE"
+label_settings = ExtResource("2_5yls4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreTxt" type="Label" parent="MC" unique_id=1045399765]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "HIGH SCORE:"
+label_settings = ExtResource("3_p6jpk")
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="MC" unique_id=485321709]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "000"
+label_settings = ExtResource("3_p6jpk")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Play" type="Label" parent="MC" unique_id=1269688986]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "PRESS SPACE 
+TO PLAY"
+label_settings = SubResource("LabelSettings_xlvfx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1372687332]
+stream = ExtResource("5_p6jpk")
+volume_db = -23.0
+autoplay = true
+parameters/looping = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2073179424]
+libraries/ = SubResource("AnimationLibrary_xlvfx")
+autoplay = &"flash"
